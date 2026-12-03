@@ -2,7 +2,7 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
-import { Menu } from 'lucide-react';
+import { Crown, Menu } from 'lucide-react';
 import { useState } from 'react';
 import logo from '@/assets/logo.png';
 import PromoBanner from '@/components/PromoBanner';
@@ -15,6 +15,11 @@ const Header = () => {
   const [bannerHeight, setBannerHeight] = useState(0);
 
   const isActive = (path: string) => location.pathname === path;
+  const isPremiumActive = location.pathname === '/models' && location.search.includes('tab=premium');
+  const handlePremiumClick = () => {
+    setIsOpen(false);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
 
   const handleSectionClick = (sectionId: string) => {
     setIsOpen(false);
@@ -75,7 +80,7 @@ const Header = () => {
                 to="/models"
                 onClick={() => setIsOpen(false)}
                 className={`text-sm font-medium transition-colors hover:text-primary cursor-pointer ${
-                  isActive('/models') && !location.search.includes('tab=kids') ? 'text-primary' : 'text-foreground'
+                  isActive('/models') && !location.search.includes('tab=') ? 'text-primary' : 'text-foreground'
                 }`}
               >
                 {t('models')}
@@ -87,7 +92,7 @@ const Header = () => {
                     to="/models"
                     onClick={() => setIsOpen(false)}
                     className={`block px-4 py-2 text-sm font-medium transition-colors hover:text-primary hover:bg-secondary ${
-                      isActive('/models') && !location.search.includes('tab=kids') ? 'text-primary' : 'text-foreground'
+                      isActive('/models') && !location.search.includes('tab=') ? 'text-primary' : 'text-foreground'
                     }`}
                   >
                     {t('decorativeClocks') || 'Ceasuri Decorative'}
@@ -113,6 +118,16 @@ const Header = () => {
                 </div>
               </div>
             </div>
+            <Link
+              to="/models?tab=premium"
+              onClick={handlePremiumClick}
+              className={`inline-flex items-center gap-1.5 whitespace-nowrap text-sm font-medium transition-colors hover:text-primary cursor-pointer ${
+                isPremiumActive ? 'text-primary' : 'text-foreground'
+              }`}
+            >
+              <Crown className="w-4 h-4 text-premium-gold shrink-0" aria-hidden="true" />
+              {t('premiumClocks') || 'Colecția Premium'}
+            </Link>
             <button
               onClick={() => handleSectionClick('twelve-set')}
               className="text-sm font-medium transition-colors hover:text-primary text-foreground"
@@ -187,7 +202,7 @@ const Header = () => {
                     to="/models"
                     onClick={() => setIsOpen(false)}
                     className={`text-lg font-medium transition-colors hover:text-primary cursor-pointer ${
-                      isActive('/models') && !location.search.includes('tab=kids') ? 'text-primary' : 'text-foreground'
+                      isActive('/models') && !location.search.includes('tab=') ? 'text-primary' : 'text-foreground'
                     }`}
                   >
                     {t('models')}
@@ -197,7 +212,7 @@ const Header = () => {
                       to="/models"
                       onClick={() => setIsOpen(false)}
                       className={`text-base transition-colors hover:text-primary cursor-pointer ${
-                        isActive('/models') && !location.search.includes('tab=kids') ? 'text-primary' : 'text-foreground'
+                        isActive('/models') && !location.search.includes('tab=') ? 'text-primary' : 'text-foreground'
                       }`}
                     >
                       {t('decorativeClocks') || 'Ceasuri Decorative'}
@@ -222,6 +237,16 @@ const Header = () => {
                     </Link>
                   </div>
                 </div>
+                <Link
+                  to="/models?tab=premium"
+                  onClick={handlePremiumClick}
+                  className={`inline-flex items-center gap-2 text-lg font-medium transition-colors hover:text-primary cursor-pointer ${
+                    isPremiumActive ? 'text-primary' : 'text-foreground'
+                  }`}
+                >
+                  <Crown className="w-5 h-5 text-premium-gold shrink-0" aria-hidden="true" />
+                  {t('premiumClocks') || 'Colecția Premium'}
+                </Link>
                 <button
                   onClick={() => handleSectionClick('twelve-set')}
                   className="text-lg font-medium transition-colors hover:text-primary text-foreground text-left"

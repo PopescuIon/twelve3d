@@ -1,6 +1,6 @@
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { useLanguage } from '@/contexts/LanguageContext';
-import { Instagram, Facebook } from 'lucide-react';
+import { Crown, Instagram, Facebook } from 'lucide-react';
 import { FaTiktok, FaWhatsapp } from 'react-icons/fa';
 import logo from '@/assets/logo.png';
 
@@ -62,6 +62,14 @@ const Footer = () => {
             </Link>
             <Link to="/models?tab=kids" className="text-sm hover:text-primary transition-colors cursor-pointer">
               {t('kidsClocks') || 'Ceasuri pentru Copii'}
+            </Link>
+            <Link
+              to="/models?tab=premium"
+              onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+              className="inline-flex items-center gap-1.5 text-sm hover:text-primary transition-colors cursor-pointer"
+            >
+              <Crown className="w-4 h-4 text-premium-gold shrink-0" aria-hidden="true" />
+              {t('premiumClocks') || 'Colecția Premium'}
             </Link>
             <button
               onClick={() => handleSectionClick('about')}
