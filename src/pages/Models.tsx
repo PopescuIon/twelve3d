@@ -39,15 +39,17 @@ import kidsUnicorn from '@/assets/kids-unicorn.jpg';
 import kidsSweet from '@/assets/kids-sweet.jpg';
 
 // Import premium clock images (CDN assets)
-import premiumRoyal1 from '@/assets/premium-royal-yin-yang-1.jpg.asset.json';
-import premiumRoyal2 from '@/assets/premium-royal-yin-yang-2.jpg.asset.json';
-import premiumRoyal3 from '@/assets/premium-royal-yin-yang-3.jpg.asset.json';
+import premiumRoyal1 from '@/assets/premium-royal-yin-yang-v2-1.jpg.asset.json';
+import premiumRoyal2 from '@/assets/premium-royal-yin-yang-v2-2.jpg.asset.json';
+import premiumRoyal3 from '@/assets/premium-royal-yin-yang-v2-3.jpg.asset.json';
 import premiumLoft1 from '@/assets/premium-loft-1.jpg.asset.json';
 import premiumLoft2 from '@/assets/premium-loft-2.jpg.asset.json';
 import premiumSolis1 from '@/assets/premium-royal-solis-1.jpg.asset.json';
 import premiumSolis2 from '@/assets/premium-royal-solis-2.png.asset.json';
 import premiumMeridian1 from '@/assets/premium-royal-meridian-1.jpg.asset.json';
 import premiumMeridian2 from '@/assets/premium-royal-meridian-2.png.asset.json';
+import premiumGoldenEclipse1 from '@/assets/premium-golden-eclipse-1.jpg.asset.json';
+import premiumGoldenEclipse2 from '@/assets/premium-golden-eclipse-3.png.asset.json';
 
 const Models = () => {
   const { t } = useLanguage();
@@ -137,6 +139,12 @@ const Models = () => {
       id: 4,
       name: 'Model Royal Meridian',
       images: [premiumMeridian1.url, premiumMeridian2.url],
+      prices: [{ label: 'Ø 1 m', price: '35 000 lei' }],
+    },
+    {
+      id: 5,
+      name: 'Model Golden Eclipse',
+      images: [premiumGoldenEclipse1.url, premiumGoldenEclipse2.url],
       prices: [{ label: 'Ø 1 m', price: '35 000 lei' }],
     },
   ];
@@ -267,7 +275,7 @@ const Models = () => {
                 : 'bg-premium-surface text-premium border-premium-border hover:bg-premium hover:text-premium-foreground shadow-sm'
             }`}
           >
-            <Crown className="w-4 h-4 text-premium-gold shrink-0" />
+            <Crown className="premium-crown-animated w-4 h-4 text-premium-gold shrink-0" aria-hidden="true" />
             <span>{t('premiumClocks') || 'Colecția Premium'}</span>
             <span className="rounded-full bg-premium-gold text-premium-gold-foreground text-[10px] font-bold tracking-wider uppercase px-2 py-0.5 leading-none">
               {t('premiumBadge') || 'PREMIUM'}

@@ -23,3 +23,7 @@
 - [ ] Add „Model Helios” in Colecția Premium: waiting on user photos and prices.
 - [x] Replace the Premium description and add Royal Solis / Royal Meridian with the four uploaded photos.
 - [x] Add previous/next controls to the collection lightbox and verify carousel, zoom and navigation.
+- [x] Auto-advance each Premium model carousel on hover and stop/reset on mouse leave.
+- [x] Animate the Premium crown icon so the category stands out.
+- [x] Reorder Model Royal Yin & Yang photos to match the three newly uploaded images.
+- [x] Add Model Golden Eclipse with two unique uploaded photos, Ø 1 m at 35 000 lei, and verify carousel/lightbox navigation.

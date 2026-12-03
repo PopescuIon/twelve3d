@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 
 export interface PremiumPriceOption {
@@ -23,8 +23,26 @@ const PremiumModelCard = ({
 }: PremiumModelCardProps) => {
   const [activeIndex, setActiveIndex] = useState(0);
   const touchStartX = useRef<number | null>(null);
+  const hoverInterval = useRef<ReturnType<typeof setInterval> | null>(null);
 
   const currentSrc = images[activeIndex] ?? images[0] ?? '';
+
+  const stopHoverCarousel = () => {
+    if (hoverInterval.current) clearInterval(hoverInterval.current);
+    hoverInterval.current = null;
+    setActiveIndex(0);
+  };
+
+  const startHoverCarousel = () => {
+    if (images.length <= 1 || hoverInterval.current) return;
+    hoverInterval.current = setInterval(() => {
+      setActiveIndex((prev) => (prev + 1) % images.length);
+    }, 1200);
+  };
+
+  useEffect(() => () => {
+    if (hoverInterval.current) clearInterval(hoverInterval.current);
+  }, []);
 
   const handlePrev = (e: React.MouseEvent) => {
     e.stopPropagation();
@@ -57,6 +75,8 @@ const PremiumModelCard = ({
       className="group rounded-2xl overflow-hidden fade-in cursor-pointer bg-background shadow-lg hover:shadow-xl transition-shadow"
       style={animationDelay ? { animationDelay } : undefined}
       onClick={() => onImageClick(currentSrc, `${name} (${activeIndex + 1}/${images.length})`)}
+      onMouseEnter={startHoverCarousel}
+      onMouseLeave={stopHoverCarousel}
     >
       <div
         className="relative aspect-square overflow-hidden"

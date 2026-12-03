@@ -147,4 +147,30 @@ All colors MUST be HSL.
   .hover-scale:hover {
     transform: scale(1.05);
   }
+
+  .premium-crown-animated {
+    animation: premiumCrown 2.2s ease-in-out infinite;
+    transform-origin: 50% 70%;
+  }
+
+  @keyframes premiumCrown {
+    0%, 100% {
+      transform: translateY(0) rotate(-5deg) scale(1);
+      filter: drop-shadow(0 0 0 hsl(var(--premium-gold) / 0));
+    }
+    35% {
+      transform: translateY(-2px) rotate(6deg) scale(1.18);
+      filter: drop-shadow(0 0 5px hsl(var(--premium-gold) / 0.75));
+    }
+    65% {
+      transform: translateY(0) rotate(-3deg) scale(1.06);
+      filter: drop-shadow(0 0 3px hsl(var(--premium-gold) / 0.45));
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .premium-crown-animated {
+      animation: none;
+    }
+  }
 }
