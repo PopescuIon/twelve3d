@@ -44,11 +44,15 @@ import premiumRoyal2 from '@/assets/premium-royal-yin-yang-2.jpg.asset.json';
 import premiumRoyal3 from '@/assets/premium-royal-yin-yang-3.jpg.asset.json';
 import premiumLoft1 from '@/assets/premium-loft-1.jpg.asset.json';
 import premiumLoft2 from '@/assets/premium-loft-2.jpg.asset.json';
+import premiumSolis1 from '@/assets/premium-royal-solis-1.jpg.asset.json';
+import premiumSolis2 from '@/assets/premium-royal-solis-2.png.asset.json';
+import premiumMeridian1 from '@/assets/premium-royal-meridian-1.jpg.asset.json';
+import premiumMeridian2 from '@/assets/premium-royal-meridian-2.png.asset.json';
 
 const Models = () => {
   const { t } = useLanguage();
   const location = useLocation();
-  const [modalImage, setModalImage] = useState<{ src: string; alt: string } | null>(null);
+  const [modalIndex, setModalIndex] = useState<number | null>(null);
   const [activeTab, setActiveTab] = useState<'models' | 'corporate' | 'kids' | 'premium'>(() => {
     const params = new URLSearchParams(window.location.search);
     const tab = params.get('tab');
@@ -123,14 +127,53 @@ const Models = () => {
         { label: 'Ø 1 m', price: '20 000 lei' },
       ],
     },
+    {
+      id: 3,
+      name: 'Model Royal Solis',
+      images: [premiumSolis1.url, premiumSolis2.url],
+      prices: [{ label: 'Ø 1 m', price: '35 000 lei' }],
+    },
+    {
+      id: 4,
+      name: 'Model Royal Meridian',
+      images: [premiumMeridian1.url, premiumMeridian2.url],
+      prices: [{ label: 'Ø 1 m', price: '35 000 lei' }],
+    },
   ];
 
+  const collections = {
+    models: models.map((model) => ({ src: model.image, alt: model.name })),
+    corporate: corporateModels.map((model) => ({ src: model.image, alt: model.name })),
+    kids: kidsModels.map((model) => ({ src: model.image, alt: model.name })),
+    premium: premiumModels.flatMap((model) =>
+      model.images.map((src, index) => ({
+        src,
+        alt: `${model.name} (${index + 1}/${model.images.length})`,
+      })),
+    ),
+  };
+  const activeGallery = collections[activeTab];
+  const modalImage = modalIndex === null ? null : activeGallery[modalIndex] ?? null;
+
   const openModal = (image: string, name: string) => {
-    setModalImage({ src: image, alt: name });
+    const imageIndex = activeGallery.findIndex((item) => item.src === image && item.alt === name);
+    setModalIndex(imageIndex >= 0 ? imageIndex : 0);
   };
 
   const closeModal = () => {
-    setModalImage(null);
+    setModalIndex(null);
+  };
+
+  const showPreviousImage = () => {
+    setModalIndex((current) =>
+      current === null ? null : (current - 1 + activeGallery.length) % activeGallery.length,
+    );
+  };
+
+  const showNextImage = () => {
+    setModalIndex((current) =>
+      current === null ? null : (current + 1) % activeGallery.length,
+    );
   };
 
   const ContactSection = () => (
@@ -381,7 +424,7 @@ const Models = () => {
               </div>
               <h2 className="text-4xl font-bold mb-4">{t('premiumSectionTitle') || 'Colecția Premium'}</h2>
               <p className="text-xl text-muted-foreground">
-                {t('premiumSectionSubtitle') || 'Ceasuri realizate din placaj masiv de lemn (18 mm) și sticlă, cu iluminare LED ambientală inclusă. Personalizarea cu numele familiei sau logo este inclusă în preț.'}
+                {t('premiumSectionSubtitle') || 'Piese de artă create din placaj masiv de lemn și sticlă, cu iluminare LED ambientală integrată pentru o atmosferă caldă și sofisticată. Fiecare ceas include personalizarea gratuită cu numele familiei sau logo-ul dorit, transformând timpul într-un detaliu cu semnificație.'}
               </p>
             </div>
 
@@ -407,6 +450,8 @@ const Models = () => {
         imageSrc={modalImage?.src || ''}
         imageAlt={modalImage?.alt || ''}
         onClose={closeModal}
+        onPrevious={activeGallery.length > 1 ? showPreviousImage : undefined}
+        onNext={activeGallery.length > 1 ? showNextImage : undefined}
       />
     </div>
   );
