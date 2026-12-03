@@ -53,6 +53,13 @@ All colors MUST be HSL.
     --promo-accent-fg: 0 0% 100%;
     --promo-muted: 0 0% 64%;
     --promo-border: 0 0% 16%;
+
+    --premium-bg: 30 15% 11%;
+    --premium-fg: 43 45% 94%;
+    --premium-gold: 43 74% 52%;
+    --premium-gold-fg: 30 20% 10%;
+    --premium-border: 43 60% 48%;
+    --premium-surface: 43 40% 96%;
   }
 
   .dark {
@@ -98,6 +105,13 @@ All colors MUST be HSL.
     --promo-accent-fg: 0 0% 100%;
     --promo-muted: 0 0% 64%;
     --promo-border: 0 0% 16%;
+
+    --premium-bg: 30 15% 9%;
+    --premium-fg: 43 45% 94%;
+    --premium-gold: 43 74% 52%;
+    --premium-gold-fg: 30 20% 10%;
+    --premium-border: 43 60% 48%;
+    --premium-surface: 30 14% 18%;
   }
 }
 

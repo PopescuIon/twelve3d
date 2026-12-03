@@ -68,6 +68,14 @@ export default {
           muted: "hsl(var(--promo-muted))",
           border: "hsl(var(--promo-border))",
         },
+        premium: {
+          DEFAULT: "hsl(var(--premium-bg))",
+          foreground: "hsl(var(--premium-fg))",
+          gold: "hsl(var(--premium-gold))",
+          "gold-foreground": "hsl(var(--premium-gold-fg))",
+          border: "hsl(var(--premium-border))",
+          surface: "hsl(var(--premium-surface))",
+        },
       },
       borderRadius: {
         lg: "var(--radius)",

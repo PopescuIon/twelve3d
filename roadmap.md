@@ -12,3 +12,12 @@
 ## Black Friday banner
 - [x] Add compact top Black Friday banner with orange accent and two-row-tall rounded button.
 - [x] Simulate December 1 (00:00:00) to verify the banner disappears completely, then restore normal date.
+
+## SEO review
+- [x] Add sitemap generator (`scripts/generate-sitemap.ts`), generate `public/sitemap.xml`, and reference it in `public/robots.txt`.
+
+## Colecția Premium & Minimalist prices
+- [x] Update Model Minimalist prices (699 -> 898 lei, 799 -> 998 lei).
+- [x] Add distinct „Colecția Premium” tab with premium badge/icon/accent and exact RO/RU description.
+- [x] Add „Model Royal Yin & Yang” (carousel 1–3, Ø 50 cm 5500 lei / Ø 1 m 9500 lei) and „Model Loft” (carousel 4–5, Ø 50 cm 15 000 lei / Ø 1 m 20 000 lei).
+- [ ] Add „Model Helios” in Colecția Premium: waiting on user photos and prices.

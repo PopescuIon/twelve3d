@@ -2,9 +2,10 @@ import { useLanguage } from '@/contexts/LanguageContext';
 import { useLocation } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { useState, useEffect } from 'react';
-import { Mail, Phone } from 'lucide-react';
+import { Crown, Mail, Phone } from 'lucide-react';
 import ImageModal from '@/components/ImageModal';
 import { ContactForm } from '@/components/ContactForm';
+import PremiumModelCard from '@/components/PremiumModelCard';
 import contactBg from '@/assets/contact-bg.jpg';
 
 // Import all model images
@@ -37,14 +38,21 @@ import kidsDream from '@/assets/kids-dream.jpg';
 import kidsUnicorn from '@/assets/kids-unicorn.jpg';
 import kidsSweet from '@/assets/kids-sweet.jpg';
 
+// Import premium clock images (CDN assets)
+import premiumRoyal1 from '@/assets/premium-royal-yin-yang-1.jpg.asset.json';
+import premiumRoyal2 from '@/assets/premium-royal-yin-yang-2.jpg.asset.json';
+import premiumRoyal3 from '@/assets/premium-royal-yin-yang-3.jpg.asset.json';
+import premiumLoft1 from '@/assets/premium-loft-1.jpg.asset.json';
+import premiumLoft2 from '@/assets/premium-loft-2.jpg.asset.json';
+
 const Models = () => {
   const { t } = useLanguage();
   const location = useLocation();
   const [modalImage, setModalImage] = useState<{ src: string; alt: string } | null>(null);
-  const [activeTab, setActiveTab] = useState<'models' | 'corporate' | 'kids'>(() => {
+  const [activeTab, setActiveTab] = useState<'models' | 'corporate' | 'kids' | 'premium'>(() => {
     const params = new URLSearchParams(window.location.search);
     const tab = params.get('tab');
-    return tab === 'kids' || tab === 'corporate' || tab === 'models' ? tab : 'models';
+    return tab === 'kids' || tab === 'corporate' || tab === 'models' || tab === 'premium' ? tab : 'models';
   });
 
   // Scroll to top when page loads
@@ -58,6 +66,7 @@ const Models = () => {
     const tab = params.get('tab');
     if (tab === 'kids') setActiveTab('kids');
     else if (tab === 'corporate') setActiveTab('corporate');
+    else if (tab === 'premium') setActiveTab('premium');
     else setActiveTab('models');
     window.scrollTo(0, 0);
   }, [location.search]);
@@ -69,7 +78,7 @@ const Models = () => {
     { id: 4, name: 'Model Numbers', image: modelNumbers, price80: 898, price100: 998 },
     { id: 5, name: 'Model RetroTech', image: modelRetrotech, price80: 898, price100: 998 },
     { id: 6, name: 'Model Roman', image: modelRoman, price80: 1100, price100: 1200 },
-    { id: 7, name: 'Model Minimalist', image: modelMinimalist, price80: 699, price100: 799 },
+    { id: 7, name: 'Model Minimalist', image: modelMinimalist, price80: 898, price100: 998 },
     { id: 8, name: 'Model Coffe', image: modelCoffe, price80: 898, price100: 998 },
     { id: 9, name: 'Model Creative', image: modelCreative, price80: 898, price100: 998 },
     { id: 10, name: 'Model Music', image: modelMusic, price80: 1100, price100: 1200 },
@@ -93,6 +102,27 @@ const Models = () => {
     { id: 2, name: 'Dental Centre', image: corporate2 },
     { id: 3, name: 'Instituție Privată', image: corporate3 },
     { id: 4, name: 'Stomatology', image: corporate4 },
+  ];
+
+  const premiumModels = [
+    {
+      id: 1,
+      name: 'Model Royal Yin & Yang',
+      images: [premiumRoyal1.url, premiumRoyal2.url, premiumRoyal3.url],
+      prices: [
+        { label: 'Ø 50 cm', price: '5500 lei' },
+        { label: 'Ø 1 m', price: '9500 lei' },
+      ],
+    },
+    {
+      id: 2,
+      name: 'Model Loft',
+      images: [premiumLoft1.url, premiumLoft2.url],
+      prices: [
+        { label: 'Ø 50 cm', price: '15 000 lei' },
+        { label: 'Ø 1 m', price: '20 000 lei' },
+      ],
+    },
   ];
 
   const openModal = (image: string, name: string) => {
@@ -163,7 +193,7 @@ const Models = () => {
         </div>
 
         {/* Tabs */}
-        <div className="flex justify-center gap-4 mb-12 fade-in">
+        <div className="flex flex-wrap justify-center gap-3 sm:gap-4 mb-12 fade-in">
           <Button
             variant={activeTab === 'models' ? 'default' : 'outline'}
             onClick={() => setActiveTab('models')}
@@ -185,6 +215,21 @@ const Models = () => {
           >
             {t('kidsClocks') || 'Ceasuri pentru copii'}
           </Button>
+          <button
+            type="button"
+            onClick={() => setActiveTab('premium')}
+            className={`inline-flex items-center justify-center gap-2 rounded-full h-10 px-6 text-sm font-semibold transition-all cursor-pointer border ${
+              activeTab === 'premium'
+                ? 'bg-premium text-premium-foreground border-premium-gold shadow-md ring-2 ring-premium-gold/30'
+                : 'bg-premium-surface text-premium border-premium-border hover:bg-premium hover:text-premium-foreground shadow-sm'
+            }`}
+          >
+            <Crown className="w-4 h-4 text-premium-gold shrink-0" />
+            <span>{t('premiumClocks') || 'Colecția Premium'}</span>
+            <span className="rounded-full bg-premium-gold text-premium-gold-foreground text-[10px] font-bold tracking-wider uppercase px-2 py-0.5 leading-none">
+              {t('premiumBadge') || 'PREMIUM'}
+            </span>
+          </button>
         </div>
 
         {/* Models Tab */}
@@ -320,6 +365,36 @@ const Models = () => {
                     </div>
                   </div>
                 </div>
+              ))}
+            </div>
+            <ContactSection />
+          </>
+        )}
+
+        {/* Premium Tab */}
+        {activeTab === 'premium' && (
+          <>
+            <div className="text-center mb-12 fade-in max-w-3xl mx-auto">
+              <div className="inline-flex items-center gap-1.5 rounded-full bg-premium text-premium-gold border border-premium-border/60 px-3.5 py-1 text-xs font-bold tracking-widest uppercase mb-4">
+                <Crown className="w-3.5 h-3.5" />
+                <span>{t('premiumBadge') || 'PREMIUM'}</span>
+              </div>
+              <h2 className="text-4xl font-bold mb-4">{t('premiumSectionTitle') || 'Colecția Premium'}</h2>
+              <p className="text-xl text-muted-foreground">
+                {t('premiumSectionSubtitle') || 'Ceasuri realizate din placaj masiv de lemn (18 mm) și sticlă, cu iluminare LED ambientală inclusă. Personalizarea cu numele familiei sau logo este inclusă în preț.'}
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+              {premiumModels.map((model, idx) => (
+                <PremiumModelCard
+                  key={model.id}
+                  name={model.name}
+                  images={model.images}
+                  prices={model.prices}
+                  animationDelay={`${idx * 0.1}s`}
+                  onImageClick={openModal}
+                />
               ))}
             </div>
             <ContactSection />
